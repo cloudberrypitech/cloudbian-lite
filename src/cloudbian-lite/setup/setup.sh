@@ -14,7 +14,7 @@ missing_packages=()
 
 while IFS= read -r line; do
   package=$(echo "$line" | cut -d'=' -f1)
-  if ! python -c "import $package" 2>/dev/null; then
+  if ! pip install --upgrade $package 2>/dev/null; then
     missing_packages+=("$package")
   fi
 done < "$requirements_path"
@@ -26,16 +26,9 @@ if [ ${#missing_packages[@]} -eq 0 ]; then
 else
   # Install missing packages
   echo "Installing missing packages..."
-  pip install --upgrade -r "$requirements_path" || { echo "Error installing packages: $BASH_COMMAND"; exit 1; }
-
-  # Wait for 10 seconds to allow the packages to install
-  sleep 10
-
-  # Check if all packages are installed again
-  missing_packages=()
   while IFS= read -r line; do
     package=$(echo "$line" | cut -d'=' -f1)
-    if ! python -c "import $package" 2>/dev/null; then
+    if ! pip install --upgrade $package 2>/dev/null; then
       missing_packages+=("$package")
     fi
   done < "$requirements_path"
