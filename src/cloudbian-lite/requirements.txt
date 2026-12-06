@@ -20,7 +20,6 @@ distro==1.9.0
 docutils==0.23
 dulwich==1.2.15
 Eel==0.18.2
-encoding @ git+https://github.com/cloudberrypitech/encoding@aa3319ee4bb1c2d11d42638b77720e0a5b97faea
 fastjsonschema==2.22.2
 filelock==4.0.9
 filetype==1.2.0
