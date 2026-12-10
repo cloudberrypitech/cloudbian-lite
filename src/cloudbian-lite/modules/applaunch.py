@@ -1,7 +1,9 @@
 import pyfiglet
 import sys
 import time
-import bootloader
+import subprocess
+from pathlib import Path
+
 
 def launchexternalapp(app, appname, pathshow=False, intro=False):
     """
@@ -51,9 +53,20 @@ def runinstalledapp(app, titlescreen=True):
         introfunction()
     print(f"Launching {app}...")
 
-def run_preinstalledapps():
+def run_preinstalledapps(app="file_explorer.py"):
     """
-    Run the apps which are prebaked/preinstalled into a system and are available in files instead of packages.
-    These apps come preprogrammed with specific names which need to be addressed in the 'app' argument, instead of giving a specified function or path
-    Always use the '.py' extension in the end to ensure that your script will run flawlessly.
+    Runs a preinstalled app script and pauses the OS until the app exits.
     """
+    if not app.endswith(".py"):
+        app += ".py"
+
+    app_path = Path(__file__).parent / app
+
+    if not app_path.exists():
+        print(f"Error: App '{app}' not found.")
+        return
+
+    try:
+        subprocess.run([sys.executable, str(app_path)], check=False)
+    except Exception as e:
+        print(f"Failed to launch {app}: {e}")
