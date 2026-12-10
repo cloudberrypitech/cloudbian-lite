@@ -51,5 +51,9 @@ def runinstalledapp(app, titlescreen=True):
         introfunction()
     print(f"Launching {app}...")
 
-if __name__ == "__main__":
-    runinstalledapp("Helloworld", False)
+def run_preinstalledapps():
+    """
+    Run the apps which are prebaked/preinstalled into a system and are available in files instead of packages.
+    These apps come preprogrammed with specific names which need to be addressed in the 'app' argument, instead of giving a specified function or path
+    Always use the '.py' extension in the end to ensure that your script will run flawlessly.
+    """
