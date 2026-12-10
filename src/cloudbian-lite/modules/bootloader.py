@@ -14,10 +14,21 @@ def updatecheck(auto_update=True):
     """
     Check for updates and install if required.
     """
+    def networkconnected():
+        if networkconnect.network_connected(): 
+            return "Network Connected"
+        else: 
+            return "Network Disconnected"
+    def autoupdate_setting():
+        if auto_update:
+            return "On"
+        else:
+            return "Off"
+    
     if auto_update and networkconnect.network_connected():
         subprocess.run("curl -O https://github.com/cloudberrypitech/cloudbian-lite/updates.txt")
         
     else:
-        print(f"Autoupdate skipped. Current setting: {auto_update}")
+        print(f"Auto Update Skipped.\nNetwork Status: {networkconnected()}\nAutoUpdate Setting Configured: {autoupdate_setting()}")
 if __name__ == "__main__":
     updatecheck()
