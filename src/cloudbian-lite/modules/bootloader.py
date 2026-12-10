@@ -1,4 +1,4 @@
-import pyfiglet, sys, time, os, subprocess
+import pyfiglet, sys, time, subprocess, networkconnect
 standard_duration = 0.01  # 0.01 Duration Recommended
 def bootscreen(duration=standard_duration):
     """
@@ -10,14 +10,14 @@ def bootscreen(duration=standard_duration):
         sys.stdout.write(letter)
         time.sleep(duration)
 
-def updatecheck(parameter=True):
+def updatecheck(auto_update=True):
     """
     Check for updates and install if required.
     """
-    if parameter:
-        try:
-            subprocess.run('cd cloudbian-lite/src/cloudbian-lite; rm updates.txt curl -O https://github.com/cloudberrypitech/cloudbian-lite/updates.txt;')
-        except Exception as e:
-            print(f"Error: {e}. Update file download failed")
+    if auto_update and networkconnect.network_connected():
+        subprocess.run("curl -O https://github.com/cloudberrypitech/cloudbian-lite/updates.txt")
+        
     else:
-        print("Auto-update disabled, skipping update check")
+        print(f"Autoupdate skipped. Current setting: {auto_update}")
+if __name__ == "__main__":
+    updatecheck()

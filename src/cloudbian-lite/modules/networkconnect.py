@@ -104,7 +104,7 @@ def get_available_networks():
         return get_linux_networks()
     elif os_name == "Darwin":
         return get_macos_networks()
-    else:s
+    else:
         raise NotImplementedError(f"Unsupported operating system: {os_name}")
 
 
