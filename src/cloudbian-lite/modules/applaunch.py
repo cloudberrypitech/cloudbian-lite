@@ -2,6 +2,7 @@ import pyfiglet
 import sys
 import time
 import subprocess
+import importlib
 from pathlib import Path
 
 
@@ -30,11 +31,24 @@ def launchexternalapp(app, appname, pathshow=False, intro=False):
 
 def launchinternalapp(app):
     """
-    Launch any app developed by Cloudberry Pi Foundations
-    Launch the app using any pip starting with cloudpifoundations and originating from https://github.com/cloudberrypitech/.
-    Use any package using the 'app' argument to automatically launch the app without any extra arguments.
+    Launch any app developed by Cloudberry Pi Foundations.
+    Dynamically imports an installed pip package by name and calls its run() function.
     """
-    app.run()
+    if not app.startswith("cloudpifoundations"):
+        app = f"cloudpifoundations_{app}"
+
+    try:
+        app_module = importlib.import_module(app)
+        if hasattr(app_module, "run") and callable(app_module.run):
+            app_module.run()
+        else:
+            print(f"Error: '{app}' does not have a valid run() function.")
+
+    except ModuleNotFoundError:
+        print(f"Error: App '{app}' is not installed. Please install it via pip first.")
+    except Exception as e:
+        print(f"Failed to launch '{app}': {e}")
+
 
 def runinstalledapp(app, titlescreen=True):
     """
