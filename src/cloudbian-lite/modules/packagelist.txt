@@ -1,0 +1,4 @@
+pycode
+syntaxlite
+realcalc
+matgraphics
